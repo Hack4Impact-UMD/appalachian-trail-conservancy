@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { LinearProgress, Button } from "@mui/material";
 import { forestGreenButton, whiteButtonGrayBorder } from "../../muiTheme";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import styles from "./VolunteerTrainingQuizResultPage.module.css";
 import QuizResultCard from "../../components/QuizResultCard/QuizResultCard";
 import Certificate from "../../components/CertificateCard/CertificateCard";
@@ -200,71 +200,63 @@ const VolunteerTrainingQuizResultPage = () => {
             {passed ? (
               <>
                 {sourcePathwayId && (
-                  <Button
-                    sx={{ ...whiteButtonGrayBorder }}
-                    variant="contained"
-                    onClick={() => {
-                      navigate(`/pathways/${sourcePathwayId}`);
-                    }}>
-                    Back to Pathway
-                  </Button>
+                  <Link to={`/pathways/${sourcePathwayId}`}>
+                    <Button
+                      sx={{ ...whiteButtonGrayBorder }}
+                      variant="contained">
+                      Back to Pathway
+                    </Button>
+                  </Link>
                 )}
-                <Button
-                  sx={forestGreenButton}
-                  variant="contained"
-                  onClick={() => navigate("/trainings")}>
-                  Exit training
-                </Button>
+                <Link to="/trainings">
+                  <Button sx={forestGreenButton} variant="contained">
+                    Exit training
+                  </Button>
+                </Link>
               </>
             ) : (
               <>
                 {sourcePathwayId ? (
-                  <Button
-                    sx={{ ...whiteButtonGrayBorder }}
-                    variant="contained"
-                    onClick={() => {
-                      navigate(`/pathways/${sourcePathwayId}`);
-                    }}>
-                    {screenWidth > 450 ? "Back to Pathway" : "Exit"}
-                  </Button>
+                  <Link to={`/pathways/${sourcePathwayId}`}>
+                    <Button
+                      sx={{ ...whiteButtonGrayBorder }}
+                      variant="contained">
+                      {screenWidth > 450 ? "Back to Pathway" : "Exit"}
+                    </Button>
+                  </Link>
                 ) : (
-                  <Button
-                    sx={{ ...whiteButtonGrayBorder }}
-                    variant="contained"
-                    onClick={() => navigate("/trainings")}>
-                    {screenWidth > 450 ? "Exit Training" : "Exit"}
-                  </Button>
+                  <Link to="/trainings">
+                    <Button
+                      sx={{ ...whiteButtonGrayBorder }}
+                      variant="contained">
+                      {screenWidth > 450 ? "Exit Training" : "Exit"}
+                    </Button>
+                  </Link>
                 )}
-                <Button
-                  sx={{ ...whiteButtonGrayBorder }}
-                  variant="contained"
-                  onClick={() =>
-                    navigate(`/trainings/${volunteerTraining.trainingID}`, {
-                      state: {
-                        volunteerTraining: volunteerTraining,
-                        training: training,
-                        sourcePathway: location.state?.sourcePathway,
-                        fromApp: true,
-                      },
-                    })
-                  }>
-                  {screenWidth > 450 ? "Restart Training" : "Restart"}
-                </Button>
-                <Button
-                  sx={{ ...forestGreenButton }}
-                  variant="contained"
-                  onClick={() =>
-                    navigate(`/trainings/quizlanding`, {
-                      state: {
-                        volunteerTraining: volunteerTraining,
-                        training: training,
-                        sourcePathway: location.state?.sourcePathway,
-                        fromApp: true,
-                      },
-                    })
-                  }>
-                  {screenWidth > 450 ? "Retake Quiz" : "Retake"}
-                </Button>
+                <Link
+                  to={`/trainings/${volunteerTraining.trainingID}`}
+                  state={{
+                    volunteerTraining: volunteerTraining,
+                    training: training,
+                    sourcePathway: location.state?.sourcePathway,
+                    fromApp: true,
+                  }}>
+                  <Button sx={{ ...whiteButtonGrayBorder }} variant="contained">
+                    {screenWidth > 450 ? "Restart Training" : "Restart"}
+                  </Button>
+                </Link>
+                <Link
+                  to="/trainings/quizlanding"
+                  state={{
+                    volunteerTraining: volunteerTraining,
+                    training: training,
+                    sourcePathway: location.state?.sourcePathway,
+                    fromApp: true,
+                  }}>
+                  <Button sx={{ ...forestGreenButton }} variant="contained">
+                    {screenWidth > 450 ? "Retake Quiz" : "Retake"}
+                  </Button>
+                </Link>
               </>
             )}
           </div>
